@@ -9,5 +9,36 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-071816-5516-RedaSacchiMacchiavelloGuarnieriCoolingTieUniqueness",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For integers $L\\ge K\\ge 1$ and $0<p<\\tfrac12$, let $\\tau(p)=\\operatorname{diag}(1-p,p)$ and let the initial state of $L$ identical thermal qubits be $\\rho_L(p)=\\tau(p)^{\\otimes L}$. Define $p^\\star(L,K;p)$ as the infimum of the real numbers $g$ for which a unitary $U$ on the full $L$-qubit register makes every one of the first $K$ qubits of $U\\rho_L(p)U^\\dagger$ have the reduced density matrix $\\operatorname{diag}(1-g,g)$.\n\nFor $M$ targets among $N$ qubits, the global optimum is $p_{\\mathrm{glob}}(N,M;p)=p^\\star(N,M;p)$. The equal-parallel benchmark uses $M$ disjoint groups of $n=\\lfloor N/M\\rfloor$ qubits, each optimally cooling one target, with the remaining $N-Mn$ qubits unused. Thus $p_{\\mathrm{par}}(N,M;p)=p^\\star(n,1;p)$.\n\nProve that for every pair of natural numbers $N,M$ with $M\\ge 2$, $N\\ge M+2$ and $(N,M)\\ne(6,2)$, and every $0<p<\\tfrac12$,\n$$\np_{\\mathrm{glob}}(N,M;p)<p_{\\mathrm{par}}(N,M;p).\n$$\nThe paper establishes the exceptional equality $p_{\\mathrm{glob}}(6,2;p)=p_{\\mathrm{par}}(6,2;p)=3p^2-2p^3$ in Eq. (92).",
+          "title": "Reda–Sacchi–Macchiavello–Guarnieri conjecture on the unique global versus equal-parallel cooling tie",
+          "value": "The conjecture identifies exactly when joint control of the register yields a strictly lower common excited-state population than independent single-target cooling in equal groups. It completes the finite-size comparison beyond the strict window proved in the original paper."
+        },
+        "zh": {
+          "statement": "对于整数 $L\\ge K\\ge 1$ 及 $0<p<\\tfrac12$，令 $\\tau(p)=\\operatorname{diag}(1-p,p)$，取 $L$ 个相同的热态量子比特，其初态为 $\\rho_L(p)=\\tau(p)^{\\otimes L}$。定义 $p^\\star(L,K;p)$ 为满足下述条件的实数 $g$ 的下确界：存在作用于整个 $L$ 量子比特寄存器的酉变换 $U$，使 $U\\rho_L(p)U^\\dagger$ 中前 $K$ 个量子比特各自的约化密度矩阵均为 $\\operatorname{diag}(1-g,g)$。\n\n从 $N$ 个量子比特中冷却 $M$ 个目标比特时，全局最优值为 $p_{\\mathrm{glob}}(N,M;p)=p^\\star(N,M;p)$。等规模并行基准采用 $M$ 个互不相交的组，每组 $n=\\lfloor N/M\\rfloor$ 个量子比特，分别对其中一个目标比特实施最优冷却，其余 $N-Mn$ 个量子比特闲置。因此 $p_{\\mathrm{par}}(N,M;p)=p^\\star(n,1;p)$。\n\n证明对任意满足 $M\\ge 2$、$N\\ge M+2$ 且 $(N,M)\\ne(6,2)$ 的自然数 $N,M$，以及任意 $0<p<\\tfrac12$，均有\n$$\np_{\\mathrm{glob}}(N,M;p)<p_{\\mathrm{par}}(N,M;p).\n$$\n原论文式 (92) 已证明例外情形满足 $p_{\\mathrm{glob}}(6,2;p)=p_{\\mathrm{par}}(6,2;p)=3p^2-2p^3$。",
+          "title": "Reda–Sacchi–Macchiavello–Guarnieri 关于全局冷却与等规模并行冷却等号情形唯一性的猜想",
+          "value": "该猜想精确刻画在何种情形下联合控制整个寄存器可获得比等规模独立单目标冷却更低的共同激发态概率，并将原论文已证的严格区间推广至全部允许的有限寄存器规模。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Mattia Reda",
+          "Massimiliano Sacchi",
+          "Chiara Macchiavello",
+          "Giacomo Guarnieri"
+        ],
+        "locator": "§IX, p. 10, right column, immediately after Eq. (92) (“the uniqueness of this tie remains a conjecture”). The equal-parallel benchmark is defined by Eqs. (88)–(89), and Eqs. (90)–(92) give the established inequality, strict window and exceptional equality.",
+        "path": "README.md",
+        "prior_credit": "Reda, Sacchi, Macchiavello and Guarnieri established Eqs. (90)–(92) and conjectured uniqueness of the (6,2) tie in the nontrivial regime. TrureTuring, at fixed revision 1161e97e2525bf5f234321685d4420c8c52f30a4, proves the strict inequality for every other admissible pair in D5.S3.Quantum.Thermal.DynamicCoolingParallelTieUniqueness.result. The exceptional equality is the authors’ result.",
+        "revision": "707956fcb81e8936c98d883c160bf04c3cf90d5d",
+        "sha256": "2f332cc7a1f2a4fed9ed5850cf41d63456f05719edd1cbbb287d316c46d99a6c"
+      },
+      "state": "preparing",
+      "target_digest": "d498889fb44735d56feb6ad84bc1d4e2dc35ead187291c4999e62425776a6598"
+    }
+  }
 }
