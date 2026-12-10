@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The one-qubit input is exactly the given single-qubit state. The strict temperature conditions belong to the final proposition, so the helper definitions may take a general real input.",
+      "clause": "thermal-input",
+      "conclusion": "RedaCooling.rho encodes precisely the input density matrix whose unitary orbit is considered in the source, with a zero entry off the computational-basis diagonal.",
+      "definitions": "The two values of tau are 1 − p and p. The diagonal entry indexed by a bit string is the product of its local weights, which is the diagonal entry of the thermal tensor product in Eqs. (2)–(4).",
+      "dependencies": "The Lean encoding uses the finite product over bit positions and Mathlib Matrix.diagonal. The basis and the thermal weights are the ones in §II, Eqs. (2)–(4).",
+      "hypotheses": "The local energy basis labels ground by 0 and excited by 1. The common real input p lies strictly between zero and one half, as in the thermal ordering in §II.",
+      "nonvacuity": "Both local entries are positive for the admissible p and sum to one. Summing the product weights over every bit string gives unit trace.",
+      "quantifiers": "The introductory register has integer lengths L and K with L at least K and K at least one. The theorem instantiates the definitions on the full register and on a register with one selected target.",
+      "scope_and_credit": "These are the independent, identical thermal inputs of Reda, Sacchi, Macchiavello and Guarnieri, used on the full register and separately on each equal parallel group.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For a single target the common-value constraint has one instance, and diagonal coherence is still required. The index convention selects exactly the first M targets when M is at most the register size.",
+      "clause": "common-diagonal-marginals",
+      "conclusion": "The lower off-diagonal entry is the conjugate of the constrained zero, and unit trace makes the (0,0) entry 1 − g. The feasible-set condition is equivalent to each target marginal being diag(1 − g,g).",
+      "definitions": "The population sum is the (1,1) marginal entry. The coherence sum pairs bit strings with entry 0 at α to the string updated to 1 only at α, giving the (0,1) entry of the partial trace.",
+      "dependencies": "Equation (18) gives equality of marginal states and the following text imposes diagonality. The partial-trace identities justify the population and coherence sums in Target.lean.",
+      "hypotheses": "The input is Hermitian, positive semidefinite and trace one. For a complex unitary U, star U is its conjugate transpose and conjugation preserves these properties.",
+      "nonvacuity": "The identity unitary realizes g = p because the initial state is a product of identical diagonal local states. Every feasible g is bounded between zero and one by positivity and trace one of the marginal.",
+      "quantifiers": "Each feasible population g is real and has one witness U from the full complex unitary group. The same g applies to every index α with α.val < M.",
+      "scope_and_credit": "The feasible class implements the authors’ common local temperature constraint over arbitrary complex unitaries. Its infimum is the pinned target’s optimization convention.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The global instance uses at least two ancillas even at N = M + 2. The single-qubit special case belongs to the parallel definition.",
+      "clause": "global-optimum",
+      "conclusion": "Equation (28) establishes an attaining unitary with the same admissibility conditions. Therefore the infimum used in Lean equals the constrained minimum in the paper.",
+      "definitions": "The infimum in pGlob is taken over feasible populations from full-register unitary conjugations. Equation (90) identifies the corresponding quantity with the paper’s p-star.",
+      "dependencies": "Sections II and III give the passive lower bound in Eq. (15) and its attainment with equal diagonal marginals in Theorem 1, Eq. (28).",
+      "hypotheses": "In the global instance the theorem gives N at least M + 2 and M at least two. Hence N is strictly larger than M, within the reach of the paper’s Theorem 1.",
+      "nonvacuity": "The feasible set contains the initial population, lies in the unit interval, and has an attained minimum by Theorem 1 in the global domain.",
+      "quantifiers": "At a fixed N, M and p, the global optimum ranges over all real common populations attained on the first M qubits of the same N-qubit system.",
+      "scope_and_credit": "The definition and attained optimum come from the original paper, and §IX uses that same optimum as the global side of the comparison.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For a group of size one the unitary preserves the pair of eigenvalues p and 1 − p. A diagonal output can place either eigenvalue at the excited-state entry, so its minimum is p. The same feasible-set definition also covers size two.",
+      "clause": "equal-parallel-benchmark",
+      "conclusion": "Using pGlob on register size N / M with target count one gives the right-hand value in Eq. (89). N − M⌊N/M⌋ qubits remain idle as in Eq. (88).",
+      "definitions": "Natural-number division by positive M is floor division. Each group has size N / M, and each has the same one-target optimum at the same initial p.",
+      "dependencies": "The comparison uses Eqs. (88)–(89) and the common-marginal feasible set at target count one. Theorem 1 covers larger groups and the one-qubit diagonal spectrum covers size one.",
+      "hypotheses": "M is at least two and N is at least M + 2. Thus the divisor is positive, and N / M is at least one so each group can contain its target.",
+      "nonvacuity": "The partition exists because M times the quotient is at most N. The same optimal one-target transformation can be applied independently in every group.",
+      "quantifiers": "For each allowed N and M and every initial p, the benchmark takes M equally sized disjoint groups with one target per group and a common achieved population.",
+      "scope_and_credit": "The authors choose the equal-sized, temperature-independent grouping as their benchmark. Each group optimizes over unitaries on its own register.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "N = M + 2 is included. The initial populations zero and one half are excluded. The original paper separately proves equality at (6,2) in Eq. (92).",
+      "clause": "nontrivial-domain",
+      "conclusion": "The implications restrict the strict comparison to the nontrivial domain of §IX with the exceptional pair omitted, for the entire open interval of initial populations.",
+      "definitions": "N counts all qubits and M counts target qubits. P₁ names the same initial excited-state probability as p in the frozen English and Chinese statements.",
+      "dependencies": "Equation (8) specifies the strict thermal interval, Theorem 2 identifies the ancillary-resource threshold, and §IX identifies the special size pair.",
+      "hypotheses": "Lean writes 2 ≤ M and M + 2 ≤ N in the opposite reading order to the displayed inequalities. It excludes the ordered pair (6,2) and requires both strict real bounds.",
+      "nonvacuity": "The pair (4,2) and population 1/4 satisfy every hypothesis, and for every admitted size the real temperature interval contains 1/4.",
+      "quantifiers": "For every pair of natural numbers N,M satisfying the three size conditions, the target is universally quantified over real P₁ in the indicated open interval.",
+      "scope_and_credit": "The paper states uniqueness immediately after Eq. (92). The archive’s Issue #16483 records the quantified finite-register reading used by the frozen goal.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The paper’s strict window M + 2 ≤ N ≤ 3M − 1 is included. The authors’ exceptional equality at (6,2) lies outside the strict target and supplies the stated tie.",
+      "clause": "pointwise-strict-comparison",
+      "conclusion": "The Lean relation is strict less-than in the same global-to-parallel direction. Together with the authors’ Eq. (92), its universal scope establishes uniqueness of the tie in this regime.",
+      "definitions": "The left-hand value is the infimum for N qubits and M targets. The right-hand value is the corresponding one-target infimum at group size N divided by M.",
+      "dependencies": "Equations (88)–(92) set up the comparison and record the known cases. The fixed TrureTuring result at revision 1161e97e2525bf5f234321685d4420c8c52f30a4 proves the exact strict claim.",
+      "hypotheses": "The sizes, exceptional ordered pair and positive-temperature interval are the hypotheses in the immediately preceding README sentence and Lean implications.",
+      "nonvacuity": "At N = 4, M = 2 the theorem includes all real 0 < p < 1/2. Both population optima are taken over nonempty, bounded feasible sets.",
+      "quantifiers": "For each admitted size pair and each admitted p individually, the global optimum is strictly smaller. A single witness independent of p is unnecessary.",
+      "scope_and_credit": "Reda, Sacchi, Macchiavello and Guarnieri prove the weak inequality, the strict window and the exceptional equality. TrureTuring’s separate result settles the remaining strict claim.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "d97b0a6d518050e6e03ef3f86b19199ffc3761836a17ae9f007472c71ec76ec7",
+  "repository": "lean4human/L4H-20261210-071816-5516-RedaSacchiMacchiavelloGuarnieriCoolingTieUniqueness",
+  "reviewer_operation": "site-review-qiVeBe1g6umlwCaykOzoDtUKAJvAEhxSlX1JrsWGc7A",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The six anchored clauses cover the paper’s thermal state, full-register unitary feasible set with equal diagonal marginals, attained global value, equal-size parallel benchmark with idle remainder, complete parameter domain, and strict inequality. Equation (92) supplies the authors’ exceptional equality and identifies the size excluded from the strict statement. The odd-M conjecture and minimum-work question concern different mathematical propositions.",
+  "source_digest": "2f332cc7a1f2a4fed9ed5850cf41d63456f05719edd1cbbb287d316c46d99a6c",
+  "target_id": "proposition"
+}
