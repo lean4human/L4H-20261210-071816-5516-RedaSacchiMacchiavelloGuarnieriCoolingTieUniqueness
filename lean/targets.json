@@ -24,6 +24,30 @@
           "value": "该猜想精确刻画在何种情形下联合控制整个寄存器可获得比等规模独立单目标冷却更低的共同激发态概率，并将原论文已证的严格区间推广至全部允许的有限寄存器规模。"
         }
       },
+      "review": {
+        "boundary_cases": "The lower size N = M + 2 and group size one are covered. The initial-state interval is open at zero and one half, and the known equality at (6,2) is recorded as context.",
+        "correspondence": {
+          "conclusion": "The optimal common excited-state population from global control is strictly below the equal-parallel population at every admitted parameter and initial population.",
+          "correspondence": "The frozen README and Target.lean share the same definitions, quantifiers and inequality direction. Unit trace and Hermiticity complete the marginal from the two entries checked by the Lean feasible set.",
+          "definitions": "Sections II–III specify the thermal product state, unrestricted unitary and identical diagonal marginals. Theorem 1 attains the constrained optimum. Equations (88)–(90) identify the two values in the comparison.",
+          "hypotheses": "Both display languages and the Lean target quantify over natural N,M with M ≥ 2, N ≥ M + 2 and (N,M) ≠ (6,2), and over real p with 0 < p < 1/2.",
+          "reviewer": "site-review-qiVeBe1g6umlwCaykOzoDtUKAJvAEhxSlX1JrsWGc7A",
+          "scope": "The theorem targets the unique tie for the equal-size benchmark. The exceptional equality is credited to Eq. (92). The odd-M and minimum-work problems have independent coordinates in the source.",
+          "source_statement": "The final paragraph of §IX on PDF page 10, after Eq. (92), conjectures that (6,2) is the unique tie. Equations (88)–(92) give the benchmark, weak bound, strict window and exceptional equality."
+        },
+        "dependencies": "The paper-side correspondence uses Eqs. (2)–(4), (18), (28) and (88)–(92), and Theorem 2. The frozen Lean target imports Mathlib. The proof candidate invokes the fixed TrureTuring result for the matching strict claim.",
+        "domains": "Natural numbers count register and target sizes. The density matrices and unitaries are complex, and the initial and final populations are real. The positive divisor M gives the floor group size.",
+        "evidence": {
+          "audit_sha256": "76e354a136ea0f3b6185cc5f40b4f9881bf3a0ecbbc072a76599f202704a4a0a",
+          "owner_pull_request": 1,
+          "proposal_sha256": "d97b0a6d518050e6e03ef3f86b19199ffc3761836a17ae9f007472c71ec76ec7"
+        },
+        "nonvacuity": "N = 4, M = 2 and p = 1/4 satisfy the hypotheses. The identity unitary is feasible at each admissible global or parallel register size. All feasible populations lie in the unit interval.",
+        "preparer": "site-publication-707956fcb81e8936c98d883c160bf04c3cf90d5d",
+        "reviewer": "site-review-qiVeBe1g6umlwCaykOzoDtUKAJvAEhxSlX1JrsWGc7A",
+        "source_sha256": "2f332cc7a1f2a4fed9ed5850cf41d63456f05719edd1cbbb287d316c46d99a6c",
+        "target_digest": "d498889fb44735d56feb6ad84bc1d4e2dc35ead187291c4999e62425776a6598"
+      },
       "source": {
         "authors": [
           "Mattia Reda",
@@ -37,7 +61,7 @@
         "revision": "707956fcb81e8936c98d883c160bf04c3cf90d5d",
         "sha256": "2f332cc7a1f2a4fed9ed5850cf41d63456f05719edd1cbbb287d316c46d99a6c"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "d498889fb44735d56feb6ad84bc1d4e2dc35ead187291c4999e62425776a6598"
     }
   }

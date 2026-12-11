@@ -1,0 +1,108 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For integers $L\\ge K\\ge 1$ and $0<p<\\tfrac12$, let $\\tau(p)=\\operatorname{diag}(1-p,p)$ and let the initial state of $L$ identical thermal qubits be $\\rho_L(p)=\\tau(p)^{\\otimes L}$.",
+      "id": "thermal-input",
+      "lean_fragment": "noncomputable def RedaCooling.tau (P : ℝ) (b : Fin 2) : ℝ := if b = 0 then 1 - P else P\nnoncomputable def RedaCooling.thermalWeight {N : ℕ} (P : ℝ) (x : Fin N → Fin 2) : ℝ := ∏ j, RedaCooling.tau P (x j)\nnoncomputable def RedaCooling.rho (N : ℕ) (P : ℝ) : Matrix (Fin N → Fin 2) (Fin N → Fin 2) ℂ :=\n  Matrix.diagonal (fun x => (RedaCooling.thermalWeight P x : ℂ))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Define $p^\\star(L,K;p)$ as the infimum of the real numbers $g$ for which a unitary $U$ on the full $L$-qubit register makes every one of the first $K$ qubits of $U\\rho_L(p)U^\\dagger$ have the reduced density matrix $\\operatorname{diag}(1-g,g)$.",
+      "id": "common-diagonal-marginals",
+      "lean_fragment": "noncomputable def RedaCooling.population {N : ℕ} (A : Matrix (Fin N → Fin 2) (Fin N → Fin 2) ℂ)\n    (α : Fin N) : ℂ := ∑ x, if x α = 1 then A x x else 0\nnoncomputable def RedaCooling.coherence {N : ℕ} (A : Matrix (Fin N → Fin 2) (Fin N → Fin 2) ℂ)\n    (α : Fin N) : ℂ := ∑ x, if x α = 0 then A x (Function.update x α 1) else 0\nnoncomputable def RedaCooling.feasible (N M : ℕ) (P : ℝ) : Set ℝ :=\n  {g | ∃ U, U ∈ Matrix.unitaryGroup (Fin N → Fin 2) ℂ ∧\n     ∀ α : Fin N, α.val < M →\n       RedaCooling.population (U * RedaCooling.rho N P * star U) α = (g : ℂ) ∧ RedaCooling.coherence (U * RedaCooling.rho N P * star U) α = 0}\nnoncomputable def RedaCooling.pGlob (N M : ℕ) (P : ℝ) : ℝ := sInf (RedaCooling.feasible N M P)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For $M$ targets among $N$ qubits, the global optimum is $p_{\\mathrm{glob}}(N,M;p)=p^\\star(N,M;p)$.",
+      "id": "global-optimum",
+      "lean_fragment": "pGlob (N M : ℕ) (P : ℝ) : ℝ := sInf (RedaCooling.feasible N M P)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The equal-parallel benchmark uses $M$ disjoint groups of $n=\\lfloor N/M\\rfloor$ qubits, each optimally cooling one target, with the remaining $N-Mn$ qubits unused. Thus $p_{\\mathrm{par}}(N,M;p)=p^\\star(n,1;p)$.",
+      "id": "equal-parallel-benchmark",
+      "lean_fragment": "RedaCooling.pGlob (N / M) 1 P₁",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Prove that for every pair of natural numbers $N,M$ with $M\\ge 2$, $N\\ge M+2$ and $(N,M)\\ne(6,2)$, and every $0<p<\\tfrac12$,",
+      "id": "nontrivial-domain",
+      "lean_fragment": "∀ N M : ℕ, 2 ≤ M → M + 2 ≤ N → (N, M) ≠ (6, 2) →\n  ∀ P₁ : ℝ, 0 < P₁ → P₁ < 1 / 2 →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\np_{\\mathrm{glob}}(N,M;p)<p_{\\mathrm{par}}(N,M;p).\n$$",
+      "id": "pointwise-strict-comparison",
+      "lean_fragment": "RedaCooling.pGlob N M P₁ < RedaCooling.pGlob (N / M) 1 P₁",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-707956fcb81e8936c98d883c160bf04c3cf90d5d",
+  "reading": {
+    "en": {
+      "contribution": "The frozen proposition formalizes the pointwise strict comparison for every admitted size pair other than (6,2) and every admissible initial population.",
+      "credit": "Mattia Reda, Massimiliano Sacchi, Chiara Macchiavello and Giacomo Guarnieri posed the uniqueness conjecture in §IX after Eq. (92). The original authors proved the exceptional equality. The fixed TrureTuring declaration DynamicCoolingParallelTieUniqueness.result proves the strict proposition.",
+      "motivation": "The comparison identifies when joint unitary control achieves a lower common excited-state population than independent single-target cooling in equal groups.",
+      "statement": "For integers $L\\ge K\\ge 1$ and $0<p<\\tfrac12$, let $\\tau(p)=\\operatorname{diag}(1-p,p)$ and let the initial state of $L$ identical thermal qubits be $\\rho_L(p)=\\tau(p)^{\\otimes L}$. Define $p^\\star(L,K;p)$ as the infimum of the real numbers $g$ for which a unitary $U$ on the full $L$-qubit register makes every one of the first $K$ qubits of $U\\rho_L(p)U^\\dagger$ have the reduced density matrix $\\operatorname{diag}(1-g,g)$.\n\nFor $M$ targets among $N$ qubits, the global optimum is $p_{\\mathrm{glob}}(N,M;p)=p^\\star(N,M;p)$. The equal-parallel benchmark uses $M$ disjoint groups of $n=\\lfloor N/M\\rfloor$ qubits, each optimally cooling one target, with the remaining $N-Mn$ qubits unused. Thus $p_{\\mathrm{par}}(N,M;p)=p^\\star(n,1;p)$.\n\nProve that for every pair of natural numbers $N,M$ with $M\\ge 2$, $N\\ge M+2$ and $(N,M)\\ne(6,2)$, and every $0<p<\\tfrac12$,\n$$\np_{\\mathrm{glob}}(N,M;p)<p_{\\mathrm{par}}(N,M;p).\n$$\nThe paper establishes the exceptional equality $p_{\\mathrm{glob}}(6,2;p)=p_{\\mathrm{par}}(6,2;p)=3p^2-2p^3$ in Eq. (92).",
+      "title": "Reda–Sacchi–Macchiavello–Guarnieri conjecture on the unique global versus equal-parallel cooling tie"
+    },
+    "zh": {
+      "contribution": "冻结命题形式化了逐点严格不等式，涵盖除 (6,2) 外所有允许的寄存器规模与全部允许的初始激发态概率。",
+      "credit": "Mattia Reda、Massimiliano Sacchi、Chiara Macchiavello 与 Giacomo Guarnieri 在第 IX 节式 (92) 后提出等号情形唯一性的猜想，并已证明该例外等号。TrureTuring 的固定声明 DynamicCoolingParallelTieUniqueness.result 证明所录严格不等式。",
+      "motivation": "这个比较刻画联合酉控制何时能使所有目标比特的共同激发态概率低于等规模分组的独立单目标冷却。",
+      "statement": "对于整数 $L\\ge K\\ge 1$ 及 $0<p<\\tfrac12$，令 $\\tau(p)=\\operatorname{diag}(1-p,p)$，取 $L$ 个相同的热态量子比特，其初态为 $\\rho_L(p)=\\tau(p)^{\\otimes L}$。定义 $p^\\star(L,K;p)$ 为满足下述条件的实数 $g$ 的下确界：存在作用于整个 $L$ 量子比特寄存器的酉变换 $U$，使 $U\\rho_L(p)U^\\dagger$ 中前 $K$ 个量子比特各自的约化密度矩阵均为 $\\operatorname{diag}(1-g,g)$。\n\n从 $N$ 个量子比特中冷却 $M$ 个目标比特时，全局最优值为 $p_{\\mathrm{glob}}(N,M;p)=p^\\star(N,M;p)$。等规模并行基准采用 $M$ 个互不相交的组，每组 $n=\\lfloor N/M\\rfloor$ 个量子比特，分别对其中一个目标比特实施最优冷却，其余 $N-Mn$ 个量子比特闲置。因此 $p_{\\mathrm{par}}(N,M;p)=p^\\star(n,1;p)$。\n\n证明对任意满足 $M\\ge 2$、$N\\ge M+2$ 且 $(N,M)\\ne(6,2)$ 的自然数 $N,M$，以及任意 $0<p<\\tfrac12$，均有\n$$\np_{\\mathrm{glob}}(N,M;p)<p_{\\mathrm{par}}(N,M;p).\n$$\n原论文式 (92) 已证明例外情形满足 $p_{\\mathrm{glob}}(6,2;p)=p_{\\mathrm{par}}(6,2;p)=3p^2-2p^3$。",
+      "title": "Reda–Sacchi–Macchiavello–Guarnieri 关于全局冷却与等规模并行冷却等号情形唯一性的猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-071816-5516-RedaSacchiMacchiavelloGuarnieriCoolingTieUniqueness",
+  "review_scope": {
+    "boundary_cases": "The lower size N = M + 2 and group size one are covered. The initial-state interval is open at zero and one half, and the known equality at (6,2) is recorded as context.",
+    "correspondence": {
+      "conclusion": "The optimal common excited-state population from global control is strictly below the equal-parallel population at every admitted parameter and initial population.",
+      "correspondence": "The frozen README and Target.lean share the same definitions, quantifiers and inequality direction. Unit trace and Hermiticity complete the marginal from the two entries checked by the Lean feasible set.",
+      "definitions": "Sections II–III specify the thermal product state, unrestricted unitary and identical diagonal marginals. Theorem 1 attains the constrained optimum. Equations (88)–(90) identify the two values in the comparison.",
+      "hypotheses": "Both display languages and the Lean target quantify over natural N,M with M ≥ 2, N ≥ M + 2 and (N,M) ≠ (6,2), and over real p with 0 < p < 1/2.",
+      "reviewer": "site-review-qiVeBe1g6umlwCaykOzoDtUKAJvAEhxSlX1JrsWGc7A",
+      "scope": "The theorem targets the unique tie for the equal-size benchmark. The exceptional equality is credited to Eq. (92). The odd-M and minimum-work problems have independent coordinates in the source.",
+      "source_statement": "The final paragraph of §IX on PDF page 10, after Eq. (92), conjectures that (6,2) is the unique tie. Equations (88)–(92) give the benchmark, weak bound, strict window and exceptional equality."
+    },
+    "dependencies": "The paper-side correspondence uses Eqs. (2)–(4), (18), (28) and (88)–(92), and Theorem 2. The frozen Lean target imports Mathlib. The proof candidate invokes the fixed TrureTuring result for the matching strict claim.",
+    "domains": "Natural numbers count register and target sizes. The density matrices and unitaries are complex, and the initial and final populations are real. The positive divisor M gives the floor group size.",
+    "nonvacuity": "N = 4, M = 2 and p = 1/4 satisfy the hypotheses. The identity unitary is feasible at each admissible global or parallel register size. All feasible populations lie in the unit interval.",
+    "preparer": "site-publication-707956fcb81e8936c98d883c160bf04c3cf90d5d",
+    "reviewer": "site-review-qiVeBe1g6umlwCaykOzoDtUKAJvAEhxSlX1JrsWGc7A",
+    "source_sha256": "2f332cc7a1f2a4fed9ed5850cf41d63456f05719edd1cbbb287d316c46d99a6c",
+    "target_digest": "d498889fb44735d56feb6ad84bc1d4e2dc35ead187291c4999e62425776a6598"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Mattia Reda",
+      "Massimiliano Sacchi",
+      "Chiara Macchiavello",
+      "Giacomo Guarnieri"
+    ],
+    "locator": "§IX, p. 10, right column, immediately after Eq. (92) (“the uniqueness of this tie remains a conjecture”). The equal-parallel benchmark is defined by Eqs. (88)–(89), and Eqs. (90)–(92) give the established inequality, strict window and exceptional equality.",
+    "path": "README.md",
+    "prior_credit": "Reda, Sacchi, Macchiavello and Guarnieri established Eqs. (90)–(92) and conjectured uniqueness of the (6,2) tie in the nontrivial regime. TrureTuring, at fixed revision 1161e97e2525bf5f234321685d4420c8c52f30a4, proves the strict inequality for every other admissible pair in D5.S3.Quantum.Thermal.DynamicCoolingParallelTieUniqueness.result. The exceptional equality is the authors’ result.",
+    "revision": "707956fcb81e8936c98d883c160bf04c3cf90d5d",
+    "sha256": "2f332cc7a1f2a4fed9ed5850cf41d63456f05719edd1cbbb287d316c46d99a6c"
+  },
+  "source_digest": "2f332cc7a1f2a4fed9ed5850cf41d63456f05719edd1cbbb287d316c46d99a6c",
+  "sources": {
+    "README.md": {
+      "sha256": "2f332cc7a1f2a4fed9ed5850cf41d63456f05719edd1cbbb287d316c46d99a6c"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen Matrix Finset\nopen scoped BigOperators\n\nnoncomputable def RedaCooling.tau (P : ℝ) (b : Fin 2) : ℝ := if b = 0 then 1 - P else P\nnoncomputable def RedaCooling.thermalWeight {N : ℕ} (P : ℝ) (x : Fin N → Fin 2) : ℝ := ∏ j, RedaCooling.tau P (x j)\nnoncomputable def RedaCooling.rho (N : ℕ) (P : ℝ) : Matrix (Fin N → Fin 2) (Fin N → Fin 2) ℂ :=\n  Matrix.diagonal (fun x => (RedaCooling.thermalWeight P x : ℂ))\nnoncomputable def RedaCooling.population {N : ℕ} (A : Matrix (Fin N → Fin 2) (Fin N → Fin 2) ℂ)\n    (α : Fin N) : ℂ := ∑ x, if x α = 1 then A x x else 0\nnoncomputable def RedaCooling.coherence {N : ℕ} (A : Matrix (Fin N → Fin 2) (Fin N → Fin 2) ℂ)\n    (α : Fin N) : ℂ := ∑ x, if x α = 0 then A x (Function.update x α 1) else 0\nnoncomputable def RedaCooling.feasible (N M : ℕ) (P : ℝ) : Set ℝ :=\n  {g | ∃ U, U ∈ Matrix.unitaryGroup (Fin N → Fin 2) ℂ ∧\n     ∀ α : Fin N, α.val < M →\n       RedaCooling.population (U * RedaCooling.rho N P * star U) α = (g : ℂ) ∧ RedaCooling.coherence (U * RedaCooling.rho N P * star U) α = 0}\nnoncomputable def RedaCooling.pGlob (N M : ℕ) (P : ℝ) : ℝ := sInf (RedaCooling.feasible N M P)\ndef wishpool_target_prop : Prop := ∀ N M : ℕ, 2 ≤ M → M + 2 ≤ N → (N, M) ≠ (6, 2) →\n  ∀ P₁ : ℝ, 0 < P₁ → P₁ < 1 / 2 → RedaCooling.pGlob N M P₁ < RedaCooling.pGlob (N / M) 1 P₁\n",
+    "state": "preparing",
+    "target_digest": "d498889fb44735d56feb6ad84bc1d4e2dc35ead187291c4999e62425776a6598"
+  },
+  "target_id": "proposition"
+}
